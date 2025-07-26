@@ -11,7 +11,7 @@ public class Payment {
 
     @Id
     @GeneratedValue
-    private Long paymentId;
+    private Long id;
 
     /**
      * ISO 4217 currency code, e.g. USD, EUR, JPY
@@ -22,17 +22,18 @@ public class Payment {
     @ColumnDefault("NOW()")
     private Instant createdAt;
 
+    @OneToMany
     private Set<Package> packages;
 
     @ManyToOne
     private Customer customer;
 
-    public Long getPaymentId() {
-        return paymentId;
+    public Long getId() {
+        return id;
     }
 
-    public void setPaymentId(Long paymentId) {
-        this.paymentId = paymentId;
+    public void setId(Long paymentId) {
+        this.id = paymentId;
     }
 
     public String getCurrency() {
@@ -74,4 +75,5 @@ public class Payment {
     public void setCustomer(Customer customer) {
         this.customer = customer;
     }
+
 }
