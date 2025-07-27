@@ -14,6 +14,10 @@ public class Package {
     private String name;
     private String description;
 
+    /**
+     * ISO 4217 currency code, e.g. USD, EUR, JPY
+     */
+    private String currency;
     private double price;
 
     public Long getPackageId() {
@@ -38,6 +42,14 @@ public class Package {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 
     public double getPrice() {
