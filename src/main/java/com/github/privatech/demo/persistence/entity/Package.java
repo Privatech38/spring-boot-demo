@@ -9,7 +9,7 @@ public class Package {
 
     @Id
     @GeneratedValue
-    private Long packageId;
+    private Long id;
 
     private String name;
     private String description;
@@ -20,12 +20,12 @@ public class Package {
     private String currency;
     private double price;
 
-    public Long getPackageId() {
-        return packageId;
+    public Long getId() {
+        return id;
     }
 
-    public void setPackageId(Long packageId) {
-        this.packageId = packageId;
+    public void setId(Long packageId) {
+        this.id = packageId;
     }
 
     public String getName() {
