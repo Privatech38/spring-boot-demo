@@ -1,8 +1,6 @@
 package com.github.privatech.demo.persistence.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Package {
@@ -13,13 +11,23 @@ public class Package {
 
     private String name;
     private String description;
-    private String category;
+
+    @ManyToOne
+    private Category category;
 
     /**
      * ISO 4217 currency code, e.g. USD, EUR, JPY
      */
     private String currency;
     private double price;
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
 
     public Long getId() {
         return id;
@@ -39,14 +47,6 @@ public class Package {
 
     public void setDescription(String description) {
         this.description = description;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-
-    public void setCategory(String category) {
-        this.category = category;
     }
 
     public String getCurrency() {

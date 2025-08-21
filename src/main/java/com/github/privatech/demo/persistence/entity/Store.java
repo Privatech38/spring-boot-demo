@@ -17,6 +17,8 @@ public class Store {
 
     @OneToMany
     private List<Package> packages;
+    @OneToMany
+    private List<Category> categories;
 
     public Long getId() {
         return id;
@@ -48,5 +50,9 @@ public class Store {
 
     public List<Package> getPackages() {
         return packages;
+    }
+
+    public List<Category> getCategories() {
+        return categories;
     }
 }
